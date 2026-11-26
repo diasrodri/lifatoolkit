@@ -1,0 +1,42 @@
+[build-system]
+requires = ["meson-python>=0.16", "numpy>=2.0"]
+build-backend = "mesonpy"
+
+[project]
+name = "lifatoolkit"
+version = "0.1.0"
+description = "Toolkit multifisica para simulacoes (MD, MC, quantica, fluidos, spins)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Rodrigo Alves Dias", email = "diasrodri@gmail.com" }]
+dependencies = ["numpy>=2.0", "scipy>=1.11"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Physics",
+]
+
+[project.optional-dependencies]
+viz = ["bpy>=4.0"]
+dev = ["pytest", "ruff", "mypy"]
+
+[project.entry-points."lifatoolkit.simulations"]
+md = "lifatoolkit.md.ensembles:MolecularDynamics"
+metropolis = "lifatoolkit.mc.metropolis:Metropolis"
+wang-landau = "lifatoolkit.mc.wang_landau:WangLandau"
+quantum-closed = "lifatoolkit.quantum.closed:QuantumClosed"
+quantum-open = "lifatoolkit.quantum.open:QuantumOpen"
+sph = "lifatoolkit.fluids.sph:SPH"
+heisenberg = "lifatoolkit.spins.heisenberg:Heisenberg"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
