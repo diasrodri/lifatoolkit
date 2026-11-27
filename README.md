@@ -58,7 +58,8 @@ pixi run twine upload dist/*
 ```
 
 Uma versao publicada nao pode ser reenviada com o mesmo numero de versao.
-Atualize `version` em `pyproject.toml` para cada nova release.
+Para cada nova release, mantenha a versao sincronizada em `pyproject.toml`,
+`meson.build` e `src/lifatoolkit/__init__.py`.
 
 ## Estrutura
 
