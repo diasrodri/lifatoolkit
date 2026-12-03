@@ -7,6 +7,7 @@ dist/
 *.egg-info/
 outputDATA/
 .pixi/
+.venv/
 .pytest_cache/
 .ruff_cache/
 *.mod
