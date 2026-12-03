@@ -21,13 +21,22 @@ lifatoolkit = { path = ".", editable = true }
 pytest = "*"
 ruff = "*"
 mypy = "*"
+matplotlib = ">=3.11.2,<4"
+ipykernel = ">=7.4.0,<8"
 
 [feature.dev.pypi-dependencies]
 build = "*"
 twine = "*"
 
+[feature.blender.dependencies]
+python = "3.11.*"
+
+[feature.blender.pypi-dependencies]
+bpy = "==4.2.15"
+
 [environments]
 default = { features = ["dev"], solve-group = "default" }
+blender = { features = ["blender"], solve-group = "blender" }
 
 [tasks]
 rebuild = "python -m pip install --no-build-isolation -e ."

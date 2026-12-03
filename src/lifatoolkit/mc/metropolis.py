@@ -12,9 +12,12 @@ class Metropolis(Simulation):
         super().__init__(state, box=box, temperature=temperature, step_size=step_size)
         self.box = np.asarray(box, dtype=float)
         self.potential = LennardJones(sigma, epsilon, self.box)
+        self.attempted_moves = 0
+        self.accepted_moves = 0
         self.state.extra["energy"] = self.potential.energy(self.state)
 
     def step(self) -> None:
+        self.attempted_moves += 1
         n = self.state.positions.shape[1]
         i = np.random.randint(n)
         old = self.state.positions[:, i].copy()
@@ -26,8 +29,18 @@ class Metropolis(Simulation):
 
         if delta < 0 or np.random.rand() < np.exp(-delta / self.params["temperature"]):
             self.state.extra["energy"] = new_e
+            self.accepted_moves += 1
         else:
             self.state.positions[:, i] = old
 
     def observables(self) -> dict:
-        return {"step": self.step_count, "energy": float(self.state.extra["energy"])}
+        acceptance_ratio = (
+            self.accepted_moves / self.attempted_moves if self.attempted_moves else 0.0
+        )
+        return {
+            "step": self.step_count,
+            "energy": float(self.state.extra["energy"]),
+            "accepted_moves": self.accepted_moves,
+            "attempted_moves": self.attempted_moves,
+            "acceptance_ratio": acceptance_ratio,
+        }

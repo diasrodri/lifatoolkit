@@ -1,6 +1,8 @@
 """Contratos base do toolkit."""
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
+from datetime import datetime
+from pathlib import Path
 
 import numpy as np
 
@@ -13,6 +15,8 @@ class State:
     velocities: np.ndarray | None = None
     spins: np.ndarray | None = None
     extra: dict = field(default_factory=dict)
+    masses: np.ndarray | None = None
+    types: np.ndarray | None = None
 
     def copy(self) -> "State":
         return State(
@@ -20,6 +24,8 @@ class State:
             velocities=None if self.velocities is None else self.velocities.copy(),
             spins=None if self.spins is None else self.spins.copy(),
             extra=dict(self.extra),
+            masses=None if self.masses is None else self.masses.copy(),
+            types=None if self.types is None else self.types.copy(),
         )
 
 
@@ -32,12 +38,31 @@ class Simulation(ABC):
         self.state = state
         self.params = params
         self.step_count = 0
+        self.output_dir: Path | None = None
+
+    @staticmethod
+    def _create_output_dir() -> Path:
+        root = Path.cwd() / "outputDATA"
+        root.mkdir(parents=True, exist_ok=True)
+        timestamp = datetime.now().strftime("%Y_%m_%d_%H_%M_%S")
+        candidate = root / timestamp
+        suffix = 1
+        while True:
+            try:
+                candidate.mkdir()
+            except FileExistsError:
+                candidate = root / f"{timestamp}_{suffix:02d}"
+                suffix += 1
+            else:
+                return candidate
 
     @abstractmethod
     def step(self) -> None:
         """Avanca um passo de simulacao."""
 
     def run(self, n_steps: int) -> "Simulation":
+        if self.output_dir is None:
+            self.output_dir = self._create_output_dir()
         for _ in range(n_steps):
             self.step()
             self.step_count += 1
