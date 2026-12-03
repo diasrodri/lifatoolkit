@@ -91,25 +91,28 @@ pixi run python examples/run_md.py
 
 ## Build e publicacao
 
-O build gera um wheel e um source distribution. Como o backend Meson usa o
-controle de versao para montar o source distribution, execute os comandos em
-um checkout Git com as alteracoes da versao commitadas.
+O build gera um wheel manylinux2014 e um source distribution. O wheel e
+reparado com `auditwheel` para que o tag de plataforma seja aceito pelo PyPI.
+Como o backend Meson usa o controle de versao para montar o source
+distribution, execute os comandos em um checkout Git com as alteracoes da
+versao commitadas.
 
 ```console
 pixi run build
-pixi run twine check dist/*
-pixi run twine upload --repository testpypi dist/*
+pixi run twine check dist/lifatoolkit-0.1.2*
+pixi run twine upload --repository testpypi dist/lifatoolkit-0.1.2*
 ```
 
 Depois de validar a instalacao pelo TestPyPI, publique no PyPI:
 
 ```console
-pixi run twine upload dist/*
+pixi run twine upload dist/lifatoolkit-0.1.2*
 ```
 
 Uma versao publicada nao pode ser reenviada com o mesmo numero de versao.
 Para cada nova release, mantenha a versao sincronizada em `pyproject.toml`,
-`meson.build` e `src/lifatoolkit/__init__.py`.
+`meson.build` e `src/lifatoolkit/__init__.py`, e troque `0.1.2` nos comandos
+acima pela versao da release.
 
 ## Estrutura
 

@@ -25,6 +25,7 @@ matplotlib = ">=3.11.2,<4"
 ipykernel = ">=7.4.0,<8"
 
 [feature.dev.pypi-dependencies]
+auditwheel = "*"
 build = "*"
 twine = "*"
 
@@ -43,4 +44,4 @@ rebuild = "python -m pip install --no-build-isolation -e ."
 clean = "rm -rf build dist .pytest_cache .ruff_cache tests/__pycache__"
 test = "pytest"
 lint = "ruff check src"
-build = "python -m build"
+build = "python -m build && auditwheel repair --plat manylinux2014_x86_64 --wheel-dir dist dist/*-linux_x86_64.whl && rm dist/*-linux_x86_64.whl"
