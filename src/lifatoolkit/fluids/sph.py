@@ -23,7 +23,7 @@ class SPH(Simulation):
         np.fill_diagonal(r, np.inf)
         w = self._kernel(r)
         self.state.extra["density"] = w.sum(axis=1)
-        acc = np.einsum("ijn,ij->in", dr, w) / max(n, 1)
+        acc = np.einsum("ijn,jn->ij", dr, w) / max(n, 1)
         self.state.velocities += self.params["dt"] * acc
         self.state.positions += self.params["dt"] * self.state.velocities
 

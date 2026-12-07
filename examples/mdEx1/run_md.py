@@ -24,7 +24,7 @@ sim = create("md", state=state, box=box, ensemble="NVE")
 frames = [state.positions.copy()]
 for jj in range(1000):
     sim.run(1)
-    if( jj%10 == 0): 
+    if jj % 10 == 0:
         frames.append(state.positions.copy())
 
 if sim.output_dir is None:

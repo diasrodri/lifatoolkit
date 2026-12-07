@@ -33,6 +33,7 @@ quantum-closed = "lifatoolkit.quantum.closed:QuantumClosed"
 quantum-open = "lifatoolkit.quantum.open:QuantumOpen"
 sph = "lifatoolkit.fluids.sph:SPH"
 heisenberg = "lifatoolkit.spins.heisenberg:Heisenberg"
+llg = "lifatoolkit.spins.llg:LandauLifshitzGilbert"
 
 [tool.ruff]
 line-length = 100

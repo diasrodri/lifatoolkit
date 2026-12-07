@@ -1,10 +1,10 @@
-"""Executa Metropolis para 10 particulas e salva amostras e observaveis."""
+"""Executa Metropolis no exemplo mcEx1 e salva amostras e observaveis."""
 import numpy as np
 
 from lifatoolkit import State, create
 
 N_PARTICLES = 10
-MC_STEPS = 1000
+MC_STEPS = 10000
 SAMPLE_INTERVAL = 10
 TEMPERATURE = 1.0
 RANDOM_SEED = 42
