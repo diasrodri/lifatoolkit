@@ -12,6 +12,19 @@ python -m pip install lifatoolkit
 Se nao houver um wheel compativel com seu sistema, a instalacao a partir do
 codigo-fonte requer compiladores C e Fortran.
 
+## Videos dos exemplos
+
+Videos curtos dos exemplos basicos ficam em [`examples/videos`](examples/videos):
+
+- [Dinâmica molecular](examples/videos/md_simulation.mp4)
+- [Monte Carlo Metropolis](examples/videos/mc_metropolis.mp4)
+- [Dinâmica de spins LLG](examples/videos/heisenberg_spins.mp4)
+- [SPH de fluidos](examples/videos/sph_grid.mp4)
+- [Sistema quantico fechado](examples/videos/quantum_closed.mp4)
+- [Sistema quantico aberto](examples/videos/quantum_open.mp4)
+
+Os scripts correspondentes e os notebooks de analise ficam em `examples`.
+
 ## Exemplo
 
 ```python
@@ -155,19 +168,19 @@ versao commitadas.
 
 ```console
 pixi run build
-pixi run twine check dist/lifatoolkit-0.1.3*
-pixi run twine upload --repository testpypi dist/lifatoolkit-0.1.3*
+pixi run twine check dist/lifatoolkit-0.1.4*
+pixi run twine upload --repository testpypi dist/lifatoolkit-0.1.4*
 ```
 
 Depois de validar a instalacao pelo TestPyPI, publique no PyPI:
 
 ```console
-pixi run twine upload dist/lifatoolkit-0.1.3*
+pixi run twine upload dist/lifatoolkit-0.1.4*
 ```
 
 Uma versao publicada nao pode ser reenviada com o mesmo numero de versao.
 Para cada nova release, mantenha a versao sincronizada em `pyproject.toml`,
-`meson.build` e `src/lifatoolkit/__init__.py`, e troque `0.1.3` nos comandos
+`meson.build` e `src/lifatoolkit/__init__.py`, e troque `0.1.4` nos comandos
 acima pela versao da release.
 
 ## Estrutura
