@@ -1,5 +1,7 @@
 # lifatoolkit
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25570535.svg)](https://doi.org/10.5281/zenodo.25570535)
+
 Toolkit multifisica em Python para dinamica molecular, Monte Carlo, sistemas
 quanticos, fluidos e dinamica de spins.
 

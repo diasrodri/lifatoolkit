@@ -21,6 +21,11 @@ classifiers = [
   "Topic :: Scientific/Engineering :: Physics",
 ]
 
+[project.urls]
+Homepage = "https://github.com/diasrodri/lifatoolkit"
+Repository = "https://github.com/diasrodri/lifatoolkit"
+DOI = "https://doi.org/10.5281/zenodo.25570535"
+
 [project.optional-dependencies]
 viz = ["bpy>=4.0"]
 dev = ["pytest", "ruff", "mypy"]
